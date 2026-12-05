@@ -1,22 +1,25 @@
-{% set name = "anndata" %}
-{% set version = "0.13.5" %}
+schema_version: 1
+
+context:
+  name: anndata
+  version: "0.13.5"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: ${{ name|lower }}
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
   sha256: 232fffabcfd91a520a405d1b1f7062df957a4c46e23bd039bc8fab4c72afd82b
 
 build:
-  number: 0
-  script: {{ PYTHON }} -m pip install . -vv
+  number: 1
   noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - hatchling
     - hatch-vcs
@@ -26,7 +29,7 @@ requirements:
     - scverse-misc >=0.1.0
     - pydantic-settings
     - python-dotenv
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - pandas >=2.3
     - scipy >=1.14,!=1.17.0
     - h5py >=3.11
@@ -36,32 +39,36 @@ requirements:
     - array-api-compat >=1.7.1
     - zarr >=3.1
     - legacy-api-wrap
-  run_constrained:
+  run_constraints:
     - awkward >=2.3.2
     - xarray >=2025.06.1
     - dask >=2023.5.1,!=2024.8.*,!=2024.9.*,!=2025.2.*,!=2025.3.*,!=2025.4.*,!=2025.5.*,!=2025.6.*,!=2025.7.*,!=2025.8.*
 
-test:
-  imports:
-    - anndata
-  commands:
-    - pip check
-    - python -c "import anndata; print(anndata.__version__)"
-  requires:
-    - pip
-    - python {{ python_min }}
+tests:
+  - python:
+      imports:
+        - anndata
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - python -c "import anndata; print(anndata.__version__)"
 
 about:
-  home: https://github.com/theislab/anndata
   license: BSD-3-Clause
-  license_family: BSD
   license_file: LICENSE
   summary: An annotated data matrix.
   description: |
     AnnData provides a scalable way of keeping track of data and learned annotations.
     It was initially built for Scanpy (Genome Biology, 2018).
-  doc_url: http://anndata.rtfd.io
-  dev_url: https://github.com/theislab/anndata
+  homepage: https://github.com/theislab/anndata
+  repository: https://github.com/theislab/anndata
+  documentation: http://anndata.rtfd.io
 
 extra:
   recipe-maintainers:
