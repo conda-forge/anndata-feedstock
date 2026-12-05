@@ -11,11 +11,10 @@ Summary: An annotated data matrix.
 
 Development: https://github.com/theislab/anndata
 
-Documentation: http://anndata.rtfd.io
+Documentation: http://anndata.rtfd.io/
 
 AnnData provides a scalable way of keeping track of data and learned annotations.
 It was initially built for Scanpy (Genome Biology, 2018).
-
 
 Current build status
 ====================
