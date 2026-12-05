@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: anndata
-  version: "0.13.5"
+  version: "0.14.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 232fffabcfd91a520a405d1b1f7062df957a4c46e23bd039bc8fab4c72afd82b
+  sha256: b32b2836a07e2503f1c6ba7af16ca2a55064692607940a6a2f33ea5d760a5086
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
